@@ -10,18 +10,28 @@ type LayoutProps = Slot & {
 
 export const Layout: LayoutProps = ({ children }) => {
   return (
-    <div className="grid h-screen grid-cols-[320px_1fr_320px]">{children}</div>
+    <div className="grid h-screen p-6 bg-slate-50 grid-cols-[320px_1fr_320px]">
+      {children}
+    </div>
   )
 }
 
 Layout.SideBar = ({ children }) => {
-  return <aside className="bg-slate-100 py-8">{children}</aside>
+  return (
+    <aside className="bg-slate-100 rounded-3xl border border-slate-200 py-6">
+      {children}
+    </aside>
+  )
 }
 
 Layout.Main = ({ children }) => {
-  return <main className="bg-slate-50 p-8">{children}</main>
+  return <main className="bg-slate-50 px-6">{children}</main>
 }
 
 Layout.Inspector = ({ children }) => {
-  return <aside className="bg-slate-100 py-8">{children}</aside>
+  return (
+    <aside className="bg-slate-100 rounded-3xl border border-slate-200 py-6">
+      {children}
+    </aside>
+  )
 }

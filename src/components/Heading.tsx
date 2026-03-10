@@ -10,12 +10,12 @@ export const Heading: React.FC<HeadingProps> = ({
   size = 'large',
 }) => {
   return (
-    <div className="flex flex-col w-full mb-4">
+    <div className="flex flex-col gap-2 w-full mb-4">
       <h1
         className={[
           'text-slate-900 font-bold',
-          size === 'small' && 'text-xl',
-          size === 'large' && 'text-2xl',
+          size === 'small' && 'text-2xl',
+          size === 'large' && 'text-3xl',
         ]
           .filter(Boolean)
           .join(' ')}

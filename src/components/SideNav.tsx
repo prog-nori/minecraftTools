@@ -15,19 +15,28 @@ export const SideNav: React.FC = () => {
   return (
     <ul className="w-full py-8">
       {menus.map(({ name, link }) => (
-        <li key={link}>
+        <li className={['relative py-2'].join(' ')} key={link}>
           <Link
             to={link}
             className={[
-              'group flex items-center',
-              'px-5 py-4',
+              'relative group flex items-center',
+              'px-6 py-1',
               'text-base font-medium',
               'text-slate-600',
               'hover:text-slate-900',
               'hover:bg-slate-100/70',
               'transition-colors',
               location.pathname === link &&
-                'bg-slate-100 text-slate-900 border-r-4 border-slate-900',
+                [
+                  'before:content-[""]',
+                  'before:absolute',
+                  'before:left-0',
+                  'before:top-0',
+                  'before:h-full',
+                  'before:w-2',
+                  'before:bg-slate-700',
+                  'before:rounded-r-full',
+                ].join(' '),
             ]
               .filter(Boolean)
               .join(' ')}
