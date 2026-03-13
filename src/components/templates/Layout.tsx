@@ -25,7 +25,11 @@ Layout.SideBar = ({ children }) => {
 }
 
 Layout.Main = ({ children }) => {
-  return <main className="bg-slate-50 px-6">{children}</main>
+  return (
+    <main className="flex flex-col min-h-0 min-w-0 bg-slate-50 px-6">
+      {children}
+    </main>
+  )
 }
 
 Layout.Inspector = ({ children }) => {

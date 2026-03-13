@@ -7,17 +7,19 @@ type TextFiledProps = Omit<
 }
 export const TextField: React.FC<TextFiledProps> = ({
   label,
-  type: _,
   onChange,
   ...rest
 }) => {
   return (
-    <div className="flex flex-col gap-1 w-full">
-      {label && <span className="text-xs text-slate-400">{label}</span>}
+    <div className="flex items-center gap-4 w-full">
+      {label && (
+        <span className="text-xs text-slate-400 select-none">{label}</span>
+      )}
       <input
-        type="text"
-        className="w-full p-3 bg-slate-50 border border-slate-200 rounded-xl focus:outline-none focus:bg-white"
-        onChange={onChange}
+        className="flex-1 p-3 bg-slate-200 border border-slate-200 rounded-xl focus:outline-none focus:border-slate-700 transition duration-150"
+        onChange={(e) => {
+          onChange(e.target.value)
+        }}
         {...rest}
       />
     </div>
